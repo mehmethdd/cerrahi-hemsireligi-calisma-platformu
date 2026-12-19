@@ -1,0 +1,7 @@
+.aistudio
+.git
+.playwright-cli
+data/tts-cache
+*.log
+*.tmp
+.DS_Store

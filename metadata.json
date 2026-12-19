@@ -1,0 +1,6 @@
+{
+  "name": "Cerrahi Hemşireliği Çıkmış Sorular ve Sınav Stüdyosu",
+  "description": "Dokuz Eylül Üniversitesi Hemşirelik Fakültesi Cerrahi Hastalıkları Hemşireliği çıkmış sorularını kategorize eden, çoktan seçmeli ve resmi rubrikli klasik modda çözme imkanı ve detaylı kategori istatistikleri sunan eğitim uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

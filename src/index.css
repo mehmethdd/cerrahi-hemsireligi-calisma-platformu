@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   GLOBAL DARK THEME SURFACE & TYPOGRAPHY SYSTEM
+   Applies clean, high-contrast dark surfaces across every module consistently.
+   ============================================================================ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+/* Neutral backgrounds (covers all opacity slash variants without matching 500 shades) */
+html.dark .bg-slate-50,
+html.dark [class*="bg-slate-50/"] {
+  background-color: #0b1120;
+}
+
+html.dark .bg-white,
+html.dark [class*="bg-white/"] {
+  background-color: #111827;
+}
+
+html.dark .bg-slate-100,
+html.dark [class*="bg-slate-100/"] {
+  background-color: #1e293b;
+}
+
+html.dark .bg-slate-200,
+html.dark [class*="bg-slate-200/"] {
+  background-color: #334155;
+}
+
+/* Elevated primary slate buttons & active pills stay distinct on dark cards */
+html.dark .bg-slate-900 {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .hover\:bg-slate-800:hover {
+  background-color: #475569;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/50:hover {
+  background-color: #1e293b;
+}
+
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-white:hover {
+  background-color: #273549;
+}
+
+/* Neutral text hierarchy */
+html.dark .text-slate-900,
+html.dark .text-slate-950 {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-800 {
+  color: #e2e8f0;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-600 {
+  color: #94a3b8;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+html.dark .text-slate-400 {
+  color: #64748b;
+}
+
+html.dark .text-slate-300 {
+  color: #475569;
+}
+
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover {
+  color: #f8fafc;
+}
+
+/* Neutral borders & dividers */
+html.dark .border-slate-100 {
+  border-color: #1e293b;
+}
+
+html.dark .border-slate-200 {
+  border-color: #1f2937;
+}
+
+html.dark .border-slate-300 {
+  border-color: #334155;
+}
+
+html.dark .hover\:border-slate-300:hover {
+  border-color: #475569;
+}
+
+html.dark .divide-slate-100 > :not(:last-child),
+html.dark .divide-slate-200 > :not(:last-child) {
+  border-color: #1f2937;
+}
+
+/* Soft tinted surfaces -> translucent dark clinical tones */
+html.dark .bg-sky-50,
+html.dark [class*="bg-sky-50/"] {
+  background-color: rgba(14, 165, 233, 0.12);
+}
+
+html.dark .bg-sky-100,
+html.dark [class*="bg-sky-100/"] {
+  background-color: rgba(14, 165, 233, 0.2);
+}
+
+html.dark .hover\:bg-sky-50:hover,
+html.dark .hover\:bg-sky-100:hover {
+  background-color: rgba(14, 165, 233, 0.24);
+}
+
+html.dark .bg-rose-50,
+html.dark [class*="bg-rose-50/"] {
+  background-color: rgba(244, 63, 94, 0.13);
+}
+
+html.dark .bg-rose-100,
+html.dark [class*="bg-rose-100/"] {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+
+html.dark .hover\:bg-rose-50:hover,
+html.dark .hover\:bg-rose-100:hover {
+  background-color: rgba(244, 63, 94, 0.24);
+}
+
+html.dark .bg-amber-50,
+html.dark [class*="bg-amber-50/"] {
+  background-color: rgba(245, 158, 11, 0.13);
+}
+
+html.dark .bg-amber-100,
+html.dark [class*="bg-amber-100/"] {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+
+html.dark .hover\:bg-amber-50:hover,
+html.dark .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.24);
+}
+
+html.dark .bg-teal-50,
+html.dark [class*="bg-teal-50/"] {
+  background-color: rgba(20, 184, 166, 0.13);
+}
+
+html.dark .bg-teal-100,
+html.dark [class*="bg-teal-100/"] {
+  background-color: rgba(20, 184, 166, 0.22);
+}
+
+html.dark .hover\:bg-teal-50:hover,
+html.dark .hover\:bg-teal-100:hover {
+  background-color: rgba(20, 184, 166, 0.24);
+}
+
+html.dark .bg-emerald-50,
+html.dark [class*="bg-emerald-50/"] {
+  background-color: rgba(16, 185, 129, 0.13);
+}
+
+html.dark .bg-emerald-100,
+html.dark [class*="bg-emerald-100/"] {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+
+html.dark .hover\:bg-emerald-50:hover,
+html.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.24);
+}
+
+html.dark .bg-indigo-50,
+html.dark [class*="bg-indigo-50/"] {
+  background-color: rgba(99, 102, 241, 0.14);
+}
+
+html.dark .bg-indigo-100,
+html.dark [class*="bg-indigo-100/"] {
+  background-color: rgba(99, 102, 241, 0.24);
+}
+
+/* Semantic borders on dark surfaces */
+html.dark .border-sky-200,
+html.dark .border-sky-300 {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+html.dark .border-rose-200,
+html.dark .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+html.dark .border-amber-200,
+html.dark .border-amber-300,
+html.dark .border-amber-400 {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+html.dark .border-teal-200,
+html.dark .border-teal-300 {
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+html.dark .border-emerald-200,
+html.dark .border-emerald-300 {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html.dark .border-indigo-200 {
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+/* Semantic text shades -> crisp luminous tones on dark surfaces */
+html.dark .text-sky-700,
+html.dark .text-sky-800,
+html.dark .text-sky-900,
+html.dark .text-sky-950 {
+  color: #38bdf8;
+}
+
+html.dark .hover\:text-sky-700:hover,
+html.dark .hover\:text-sky-800:hover,
+html.dark .hover\:text-sky-900:hover {
+  color: #7dd3fc;
+}
+
+html.dark .text-rose-700,
+html.dark .text-rose-800,
+html.dark .text-rose-900,
+html.dark .text-rose-950 {
+  color: #fb7185;
+}
+
+html.dark .hover\:text-rose-700:hover,
+html.dark .hover\:text-rose-800:hover {
+  color: #fda4af;
+}
+
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #fbbf24;
+}
+
+html.dark .hover\:text-amber-900:hover {
+  color: #fcd34d;
+}
+
+html.dark .text-teal-700,
+html.dark .text-teal-800,
+html.dark .text-teal-900,
+html.dark .text-teal-950 {
+  color: #2dd4bf;
+}
+
+html.dark .hover\:text-teal-950:hover {
+  color: #5eead4;
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950 {
+  color: #34d399;
+}
+
+html.dark .hover\:text-emerald-900:hover {
+  color: #6ee7b7;
+}
+
+html.dark .text-indigo-700,
+html.dark .text-indigo-800,
+html.dark .text-indigo-900 {
+  color: #a5b4fc;
+}
+
+html.dark .hover\:text-indigo-700:hover,
+html.dark .hover\:text-indigo-900:hover {
+  color: #c7d2fe;
+}
+
+/* Preserve crisp dark text inside bright amber exam badge */
+html.dark .bg-amber-400,
+html.dark .bg-amber-500 {
+  color: #0f172a;
+}
+
+/* Inputs & selects in dark mode */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #f1f5f9;
+}
+
+html.dark select option {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
